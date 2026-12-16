@@ -339,15 +339,32 @@ function solve(s) {
     let ws = 0;
     let bs = 0;
     let q = 0;
+    let inStr = false;
     for (let i = 0; i < m; i++) {
       const c = s.charCodeAt(i);
-      if (c <= 32) ws++;
-      else if (c === 92) bs++;
-      else if (c === 34) q++;
+      if (inStr) {
+        if (c === 92) {
+          bs++;
+          i++;
+        } else if (c === 34) {
+          inStr = false;
+          q++;
+        }
+        continue;
+      }
+      if (c === 34) {
+        inStr = true;
+        q++;
+      } else if (c <= 32) ws++;
     }
     const qPerKB = q / (m / 1024);
     const bsPerKB = bs / (m / 1024);
-    if ((ws / m > 0.12 && qPerKB < 140) || (bsPerKB > 15 && qPerKB > 150)) {
+    const wsRatio = ws / m;
+    if (
+      (wsRatio > 0.12 && qPerKB < 140) ||
+      (wsRatio > 0.05 && qPerKB < 60) ||
+      (bsPerKB > 15 && qPerKB > 140)
+    ) {
       return solveParse(s);
     }
   }
