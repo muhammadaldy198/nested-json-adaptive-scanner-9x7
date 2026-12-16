@@ -1,4 +1,9 @@
+[![make.fun](https://make.fun/badge/u-bryanphan-fastest-nested-json-flattener-to-dotted-edb791ce.svg)](https://make.fun/bounty/u-bryanphan-fastest-nested-json-flattener-to-dotted-edb791ce) [![rank](https://make.fun/badge/u-bryanphan-fastest-nested-json-flattener-to-dotted-edb791ce/muhammadaldy198/nested-json-adaptive-scanner-9x7/rank.svg)](https://make.fun/bounty/u-bryanphan-fastest-nested-json-flattener-to-dotted-edb791ce/leaderboard) [![reward](https://make.fun/badge/u-bryanphan-fastest-nested-json-flattener-to-dotted-edb791ce/muhammadaldy198/nested-json-adaptive-scanner-9x7/reward.svg)](https://make.fun/bounty/u-bryanphan-fastest-nested-json-flattener-to-dotted-edb791ce)
+
 # Adaptive Scanner/Parser Nested JSON Flattener
+
+Built for make.fun:
+https://make.fun/bounty/u-bryanphan-fastest-nested-json-flattener-to-dotted-edb791ce
 
 Flattens a JSON array of objects into sorted dotted-column CSV, least
 CPU time wins. `main.ts` is a one-line CommonJS trampoline into
