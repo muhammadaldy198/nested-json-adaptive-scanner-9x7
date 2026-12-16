@@ -99,6 +99,8 @@ function makeTrie() {
 }
 function solveScan(s) {
   const T = makeTrie();
+  const descend = T.descend;
+  const pushLeaf = T.pushLeaf;
   let i = 0;
   const n = s.length;
   const RE_NONWS = /[^ \t\r\n]/g;
@@ -262,11 +264,11 @@ function solveScan(s) {
       if (s.charCodeAt(i) <= 32) skipWs();
       i++; // :
       if (s.charCodeAt(i) <= 32) skipWs();
-      const nd = T.descend(node, key);
+      const nd = descend(node, key);
       const c = s.charCodeAt(i);
       if (c === 123) readObject(nd);
-      else if (c === 34) T.pushLeaf(nd, quote(readString()));
-      else if (c === 91) T.pushLeaf(nd, readArray());
+      else if (c === 34) pushLeaf(nd, quote(readString()));
+      else if (c === 91) pushLeaf(nd, readArray());
       else {
         const st = i;
         while (i < n) {
@@ -275,7 +277,7 @@ function solveScan(s) {
           i++;
         }
         const tok = s.slice(st, i);
-        T.pushLeaf(nd, tok === 'null' ? '' : tok);
+        pushLeaf(nd, tok === 'null' ? '' : tok);
       }
       if (s.charCodeAt(i) <= 32) skipWs();
       const d = s.charCodeAt(i);
